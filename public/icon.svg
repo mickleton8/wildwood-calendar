@@ -1,12 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="wwGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fbbf24" />
-      <stop offset="100%" stop-color="#ea580c" />
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1f3a"/>
+      <stop offset="55%" stop-color="#071426"/>
+      <stop offset="100%" stop-color="#040b16"/>
+    </linearGradient>
+    <radialGradient id="sunsetGlow" cx="50%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.4"/>
+      <stop offset="60%" stop-color="#fb7185" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#050e1d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wheel" x1="110" y1="80" x2="402" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="55%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="56" y1="360" x2="456" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="#020617" />
-  <rect x="28" y="28" width="456" height="456" rx="92" fill="url(#wwGrad)" />
-  <text x="256" y="295" fill="#020617" font-family="Inter, system-ui, sans-serif" font-size="180" font-weight="900" text-anchor="middle" letter-spacing="-6">WW</text>
-  <text x="256" y="395" fill="#020617" font-family="Inter, system-ui, sans-serif" font-size="52" font-weight="900" text-anchor="middle" letter-spacing="8">PULSE</text>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#sunsetGlow)"/>
+  <rect x="14" y="14" width="484" height="484" rx="100" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="6"/>
+  <!-- Ferris Wheel -->
+  <circle cx="256" cy="212" r="132" stroke="url(#wheel)" stroke-width="22"/>
+  <circle cx="256" cy="212" r="80" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="10" stroke-dasharray="18 18"/>
+  <path d="M256 80V344M124 212H388M163 119L349 305M349 119L163 305" stroke="#fde68a" stroke-opacity="0.65" stroke-width="11" stroke-linecap="round"/>
+  <!-- Neon Gondolas -->
+  <circle cx="256" cy="80" r="18" fill="#fbbf24"/>
+  <circle cx="388" cy="212" r="18" fill="#22d3ee"/>
+  <circle cx="124" cy="212" r="18" fill="#fb7185"/>
+  <circle cx="349" cy="119" r="15" fill="#fde68a"/>
+  <circle cx="163" cy="119" r="15" fill="#38bdf8"/>
+  <!-- Hub & Pier A-Frame -->
+  <path d="M192 362L256 212L320 362" stroke="#94a3b8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="212" r="24" fill="#fbbf24"/>
+  <!-- Ocean Waves -->
+  <path d="M54 392C105 354 156 354 206 392C256 430 306 430 356 392C394 364 428 360 458 380" stroke="url(#wave)" stroke-width="26" stroke-linecap="round"/>
+  <path d="M102 444C146 418 190 418 232 444C274 470 318 470 362 444C390 428 414 426 438 438" stroke="#22d3ee" stroke-opacity="0.48" stroke-width="16" stroke-linecap="round"/>
 </svg>

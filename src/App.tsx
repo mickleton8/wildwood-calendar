@@ -34,6 +34,12 @@ import { FlyerLightboxModal } from './components/FlyerLightboxModal';
 import { RecurringRulesModal } from './components/RecurringRulesModal';
 import { SplitScreenReviewer } from './components/SplitScreenReviewer';
 import {
+  BoardwalkFooterSkyline,
+  BoardwalkHeaderBackdrop,
+  CorridorLandmarkIcon,
+  WildwoodPulseLogo,
+} from './components/WildwoodGraphics';
+import {
   ANCHOR_DATE,
   materializeRecurringRulesClient,
   TAG_METADATA,
@@ -657,38 +663,37 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 pb-28 sm:pb-20">
+    <div className="min-h-screen atlantic-canvas text-slate-100 pb-28 sm:pb-20">
       {/* Toast Notification Banner */}
       {toastMessage && (
-        <div className="fixed bottom-20 md:bottom-5 right-3 md:right-5 z-50 flex items-center gap-2.5 rounded-2xl border border-emerald-500/40 bg-slate-900/95 px-4 py-3 text-xs sm:text-sm font-semibold text-emerald-300 shadow-2xl backdrop-blur-md">
-          <Sparkles className="h-4 w-4 text-emerald-400 shrink-0" />
+        <div className="fixed bottom-20 md:bottom-5 right-3 md:right-5 z-50 flex items-center gap-2.5 rounded-2xl border border-cyan-400/40 bg-[#081529]/95 px-4 py-3 text-xs sm:text-sm font-semibold text-cyan-200 shadow-2xl shadow-cyan-950/50 backdrop-blur-md">
+          <Sparkles className="h-4 w-4 text-cyan-300 shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
 
-      {/* Top Sticky App Bar */}
+      {/* Top Sticky App Bar with Slim Ambient Wildwood Boardwalk Skyline & Animated Wave Edge */}
       <header
-        className="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-xl"
+        className="sticky top-0 z-30 relative border-b border-cyan-500/20 bg-[#061224]/88 backdrop-blur-xl shadow-[0_8px_30px_rgba(2,12,27,0.55)]"
         style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
       >
-        <div className="mx-auto max-w-6xl px-3 sm:px-6 py-3">
+        <BoardwalkHeaderBackdrop />
+        <div className="relative z-10 mx-auto max-w-6xl px-3 sm:px-6 py-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* Brand Title */}
+            {/* Brand Title with Custom Wildwood Crest & Doo-Wop Neon Wordmark */}
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 text-slate-950 shadow-lg shadow-amber-500/20 font-black text-lg">
-                WW
-              </div>
+              <WildwoodPulseLogo className="h-10 w-10 sm:h-11 sm:w-11" />
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-base sm:text-xl font-black tracking-tight text-white">
+                  <h1 className="font-doowop wildwood-neon-title text-lg sm:text-2xl tracking-wide bg-gradient-to-r from-amber-200 via-amber-400 to-cyan-300 bg-clip-text text-transparent">
                     Wildwood Pulse
                   </h1>
-                  <span className="rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
-                    {venues.length} Corridor Spots
+                  <span className="rounded-full bg-cyan-500/15 border border-cyan-400/35 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-200 shadow-[0_0_10px_rgba(34,211,238,0.15)]">
+                    {venues.length} Spots
                   </span>
                 </div>
-                <p className="text-xs text-slate-400">
-                  North Wildwood, Wildwood, Crest &amp; Cape May Happy Hours &amp; Live Music
+                <p className="text-xs text-slate-300/80">
+                  Wildwood, Crest &amp; Cape May Happy Hours &amp; Live Music
                 </p>
               </div>
             </div>
@@ -906,7 +911,7 @@ export function App() {
 
       {/* Main Content Container */}
       <main className="mx-auto max-w-6xl px-3 sm:px-6 pt-4 space-y-4">
-        {/* Corridor Town / Area Filter Pills */}
+        {/* Corridor Town / Area Filter Pills with Wildwood & Cape May Landmark Icons */}
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
           {CORRIDOR_AREAS.map((area) => {
             const active = selectedArea === area.id;
@@ -923,13 +928,13 @@ export function App() {
                 }}
                 className={`inline-flex items-center gap-1.5 shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                   active
-                    ? 'bg-sky-500/20 border border-sky-400 text-sky-200 shadow-sm'
-                    : 'bg-slate-900 border border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                    ? 'bg-gradient-to-r from-cyan-500/20 to-sky-500/15 border border-cyan-400/70 text-cyan-100 shadow-[0_0_14px_rgba(34,211,238,0.18)]'
+                    : 'bg-[#09172b]/85 border border-slate-800/90 text-slate-300/80 hover:border-cyan-500/35 hover:text-cyan-100'
                 }`}
               >
-                <span>{area.emoji}</span>
+                <CorridorLandmarkIcon areaId={area.id} active={active} />
                 <span>{area.label}</span>
-                <span className="rounded-full bg-slate-950/80 px-1.5 py-0.2 font-mono text-[10px] text-slate-400">
+                <span className="rounded-full bg-[#050e1d]/90 px-1.5 py-0.2 font-mono text-[10px] text-slate-400">
                   {count}
                 </span>
               </button>
@@ -1193,14 +1198,14 @@ export function App() {
               return (
                 <article
                   key={occ.id}
-                  className={`group relative flex flex-col justify-between rounded-2xl border p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
+                  className={`group relative flex flex-col justify-between rounded-2xl border p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl backdrop-blur-sm ${
                     isEventToday && liveStatus.state === 'active'
-                      ? 'border-emerald-500/60 bg-gradient-to-b from-slate-900 to-slate-900/95 shadow-lg shadow-emerald-950/30 ring-1 ring-emerald-500/30'
+                      ? 'border-cyan-400/65 bg-gradient-to-b from-[#0b1f38]/95 via-[#09172b]/95 to-emerald-950/30 shadow-[0_0_24px_rgba(34,211,238,0.16),0_0_16px_rgba(16,185,129,0.12)] ring-1 ring-emerald-400/35'
                       : isLiveMusic
-                      ? 'border-indigo-500/35 bg-gradient-to-b from-slate-900 via-slate-900 to-indigo-950/15 hover:border-indigo-400/50 shadow-sm'
+                      ? 'border-indigo-400/35 bg-gradient-to-b from-[#0a182d]/92 via-[#091527]/92 to-indigo-950/25 hover:border-cyan-400/50 shadow-sm'
                       : occ.category === 'trivia_event'
-                      ? 'border-purple-500/35 bg-gradient-to-b from-slate-900 via-slate-900 to-purple-950/15 hover:border-purple-400/50 shadow-sm'
-                      : 'border-slate-800/90 bg-gradient-to-b from-slate-900 to-slate-900/70 hover:border-amber-500/30 shadow-sm'
+                      ? 'border-purple-400/35 bg-gradient-to-b from-[#0a182d]/92 via-[#091527]/92 to-purple-950/25 hover:border-purple-400/55 shadow-sm'
+                      : 'border-slate-800/90 bg-gradient-to-b from-[#0a182d]/92 to-[#071223]/90 hover:border-amber-400/45 hover:shadow-[0_0_18px_rgba(251,146,60,0.08)] shadow-sm'
                   }`}
                 >
                   <div>
@@ -1399,28 +1404,31 @@ export function App() {
           </div>
         )}
 
-        {/* Architecture & Pipeline Status Footer */}
-        <footer className="mt-8 rounded-2xl border border-slate-800/80 bg-slate-900/40 p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
-          <div className="flex items-center gap-2">
-            <FileImage className="h-4 w-4 text-amber-400" />
-            <span>
-              <strong>Wildwood to Cape May Corridor Roster:</strong>{' '}
-              {venues.length} verified venues • {rules.length} recurring rules •{' '}
-              {occurrences.filter((o) => !o.is_cancelled).length} materialized occurrences
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            {cloudSynced ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
-                <Cloud className="h-3.5 w-3.5" />
-                Supabase Cloud Live Sync
+        {/* Wildwood Boardwalk Sign-Off & Pipeline Status Footer */}
+        <footer className="mt-8 overflow-hidden rounded-2xl border border-cyan-500/20 bg-[#081529]/80 shadow-lg">
+          <BoardwalkFooterSkyline />
+          <div className="p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+            <div className="flex items-center gap-2">
+              <FileImage className="h-4 w-4 text-amber-400 shrink-0" />
+              <span>
+                <strong className="text-slate-200">Wildwood to Cape May Corridor Roster:</strong>{' '}
+                {venues.length} verified venues • {rules.length} recurring rules •{' '}
+                {occurrences.filter((o) => !o.is_cancelled).length} materialized occurrences
               </span>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-800 border border-slate-700 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
-                <Database className="h-3.5 w-3.5 text-amber-400" />
-                Local Persisted Mode
-              </span>
-            )}
+            </div>
+            <div className="flex items-center gap-2">
+              {cloudSynced ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                  <Cloud className="h-3.5 w-3.5" />
+                  Supabase Cloud Live Sync
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-800 border border-slate-700 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
+                  <Database className="h-3.5 w-3.5 text-amber-400" />
+                  Local Persisted Mode
+                </span>
+              )}
+            </div>
           </div>
         </footer>
       </main>
@@ -1825,7 +1833,7 @@ export function App() {
       {/* Mobile Floating Quick Navigation Dock (< md screens) */}
       <nav
         aria-label="Mobile Navigation"
-        className="fixed bottom-3 inset-x-3 z-40 md:hidden flex items-center justify-around rounded-2xl border border-slate-800/90 bg-slate-950/90 px-3 py-2 shadow-2xl backdrop-blur-xl"
+        className="fixed bottom-3 inset-x-3 z-40 md:hidden flex items-center justify-around rounded-2xl border border-cyan-500/25 bg-[#061224]/92 px-3 py-2 shadow-[0_12px_32px_rgba(2,12,27,0.75)] backdrop-blur-xl"
         style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom, 0px))' }}
       >
         <button

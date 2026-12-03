@@ -3,6 +3,48 @@
 @layer base {
   body {
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #050e1d;
+  }
+}
+
+/* Retro-modern Wildwood Doo-Wop display accent for brand title & sign-off */
+.font-doowop {
+  font-family: "Righteous", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Deep Atlantic Twilight Canvas with subtle boardwalk sunset & seafoam horizon glows */
+.atlantic-canvas {
+  background-color: #050e1d;
+  background-image:
+    radial-gradient(ellipse 75% 40% at 15% -5%, rgba(251, 146, 60, 0.11), transparent 65%),
+    radial-gradient(ellipse 70% 45% at 88% -8%, rgba(34, 211, 238, 0.11), transparent 65%),
+    radial-gradient(ellipse 60% 35% at 50% 105%, rgba(14, 116, 144, 0.12), transparent 70%);
+}
+
+/* Subtle Wildwood Boardwalk Neon Glow on Wordmark */
+.wildwood-neon-title {
+  text-shadow:
+    0 0 18px rgba(251, 191, 36, 0.28),
+    0 0 32px rgba(34, 211, 238, 0.16);
+}
+
+/* Gentle Animated Ocean Wave Drift along header border */
+@keyframes wildwoodWaveDrift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.wildwood-wave-drift {
+  animation: wildwoodWaveDrift 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wildwood-wave-drift {
+    animation: none;
   }
 }
 

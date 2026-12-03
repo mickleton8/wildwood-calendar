@@ -4,8 +4,8 @@
   "description": "North Wildwood & Anglesea live guide to happy hours, raw bars, drink specials, and live music.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#020617",
-  "theme_color": "#020617",
+  "background_color": "#050e1d",
+  "theme_color": "#050e1d",
   "orientation": "portrait-primary",
   "icons": [
     {
