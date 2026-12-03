@@ -55,9 +55,9 @@ export function getEasternNow(): { dateStr: string; time24: string } {
 }
 
 const STORAGE_KEYS = {
-  VENUES: 'ww_pulse_venues_v13',
-  RULES: 'ww_pulse_rules_v13',
-  OCCURRENCES: 'ww_pulse_occurrences_v13',
+  VENUES: 'ww_pulse_venues_v14',
+  RULES: 'ww_pulse_rules_v14',
+  OCCURRENCES: 'ww_pulse_occurrences_v14',
   CREW_PIN_UNLOCKED: 'ww_pulse_crew_unlocked_v1',
 };
 
@@ -200,10 +200,22 @@ export async function fetchCloudData(): Promise<{
 } | null> {
   if (!supabase) return null;
 
+  // Filter occurrences from yesterday onward so PostgREST's 1,000-row cap never truncates upcoming dates
+  const { dateStr: todayEastern } = getEasternNow();
+  const [ty, tm, td] = todayEastern.split('-').map(Number);
+  const yesterdayUtc = new Date(Date.UTC(ty, tm - 1, td - 1, 12, 0, 0));
+  const cutoffDate = yesterdayUtc.toISOString().slice(0, 10);
+
   const [venuesRes, rulesRes, occRes] = await Promise.all([
     supabase.from('venues').select('*').eq('is_active', true).order('name'),
     supabase.from('recurring_rules').select('*').order('title'),
-    supabase.from('calendar_occurrences').select('*').order('occurrence_date').order('start_at'),
+    supabase
+      .from('calendar_occurrences')
+      .select('*')
+      .gte('occurrence_date', cutoffDate)
+      .order('occurrence_date')
+      .order('start_at')
+      .limit(2000),
   ]);
 
   if (venuesRes.error || rulesRes.error || occRes.error) {

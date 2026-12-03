@@ -2,8 +2,8 @@ name: Weekly North Wildwood Venue Scraper & Materializer
 
 on:
   schedule:
-    # Runs every Thursday at 14:00 UTC (10:00 AM EDT) before the weekend rush
-    - cron: '0 14 * * 4'
+    # Runs every Monday & Thursday at 14:00 UTC (9:00 AM EST / 10:00 AM EDT)
+    - cron: '0 14 * * 1,4'
   workflow_dispatch:
 
 jobs:
@@ -24,6 +24,13 @@ jobs:
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
+
+      - name: Sync MudHen Events Calendar & Re-Materialize All Venues
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: npm run scrape:mudhen
 
       - name: Run North Wildwood Venue Scraper
         env:
