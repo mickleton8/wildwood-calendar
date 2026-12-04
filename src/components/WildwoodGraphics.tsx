@@ -261,169 +261,9 @@ export function CorridorLandmarkIcon({
 }
 
 /**
- * Fixed Left & Right Desktop Side-Rail Wildwood Postcard Galleries
- * Utilizes the wide-screen side margins (>= 1380px) outside the centered max-w-6xl timeline
- * without ever overlapping event cards.
- */
-export function WildwoodSideGalleries({
-  onSelectArea,
-}: {
-  onSelectArea?: (area: 'all' | CorridorArea) => void;
-}) {
-  return (
-    <>
-      {/* LEFT SIDE RAIL — Welcome to the Wildwoods + Sightseer Tram Car + DOO/WW Medallion */}
-      <aside
-        aria-label="Wildwood Landmark Postcards Left"
-        className="hidden min-[1380px]:flex fixed left-2.5 min-[1560px]:left-4 top-36 bottom-10 z-10 w-[112px] min-[1500px]:w-[155px] min-[1680px]:w-[215px] min-[1860px]:w-[255px] flex-col items-center justify-center gap-6 pointer-events-none select-none"
-      >
-        {/* Postcard 1: Welcome to the Wildwoods Sign */}
-        <button
-          type="button"
-          onClick={() => onSelectArea?.('Wildwood')}
-          className="pointer-events-auto group w-full -rotate-2 hover:rotate-0 hover:scale-[1.04] transition-all duration-300 rounded-2xl border border-cyan-400/30 bg-[#08172d]/85 p-1.5 shadow-[0_12px_32px_rgba(2,12,27,0.7),0_0_20px_rgba(34,211,238,0.12)] backdrop-blur-md text-left cursor-pointer"
-          title="Filter to Wildwood venues"
-        >
-          <div className="relative overflow-hidden rounded-xl aspect-[16/10] bg-slate-900">
-            <img
-              src="/wildwood/welcome-wildwoods-sign.jpg"
-              alt="Welcome to the Wildwoods New Jersey sign"
-              className="h-full w-full object-cover brightness-95 group-hover:brightness-105 transition duration-300"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050e1d]/75 via-transparent to-transparent" />
-          </div>
-          <div className="px-1.5 pt-1.5 pb-0.5">
-            <p className="font-doowop text-[11px] min-[1680px]:text-xs tracking-wide text-amber-300 leading-tight truncate">
-              Welcome to the Wildwoods
-            </p>
-            <p className="text-[10px] text-cyan-200/70 truncate hidden min-[1500px]:block">
-              Rio Grande Ave • Doo-Wop Gateway
-            </p>
-          </div>
-        </button>
-
-        {/* Postcard 2: Sightseer Tram Car */}
-        <button
-          type="button"
-          onClick={() => onSelectArea?.('North Wildwood')}
-          className="pointer-events-auto group w-full rotate-2 hover:rotate-0 hover:scale-[1.04] transition-all duration-300 rounded-2xl border border-amber-400/30 bg-[#08172d]/85 p-1.5 shadow-[0_12px_32px_rgba(2,12,27,0.7),0_0_20px_rgba(251,191,36,0.12)] backdrop-blur-md text-left cursor-pointer"
-          title="Filter to North Wildwood & Boardwalk venues"
-        >
-          <div className="relative overflow-hidden rounded-xl aspect-[16/10] bg-slate-900">
-            <img
-              src="/wildwood/sightseer-tramcar.jpg"
-              alt="Wildwood Boardwalk Sightseer Tram Car"
-              className="h-full w-full object-cover brightness-95 group-hover:brightness-105 transition duration-300"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050e1d]/75 via-transparent to-transparent" />
-          </div>
-          <div className="px-1.5 pt-1.5 pb-0.5">
-            <p className="font-doowop text-[11px] min-[1680px]:text-xs tracking-wide text-yellow-300 leading-tight truncate">
-              Boardwalk Sightseer
-            </p>
-            <p className="text-[10px] text-slate-300/75 truncate hidden min-[1500px]:block">
-              &ldquo;Watch the Tram Car, Please!&rdquo;
-            </p>
-          </div>
-        </button>
-
-        {/* Iconic DOO / WW Circular Sticker Medallion */}
-        <button
-          type="button"
-          onClick={() => onSelectArea?.('all')}
-          className="pointer-events-auto group relative flex flex-col items-center gap-1.5 hover:scale-105 transition-transform duration-300 cursor-pointer"
-          title="Show All Wildwood to Cape May Corridor Spots"
-        >
-          <div className="relative rounded-full p-1 bg-gradient-to-tr from-cyan-400/60 via-amber-400/60 to-rose-400/60 shadow-[0_0_24px_rgba(34,211,238,0.28)]">
-            <img
-              src="/wildwood/doo-ww-sticker.png"
-              alt="DOO WW Wildwood decal"
-              className="h-16 w-16 min-[1680px]:h-20 min-[1680px]:w-20 rounded-full bg-white object-contain shadow-inner"
-              loading="lazy"
-            />
-          </div>
-          <span className="rounded-full border border-cyan-400/30 bg-[#07152a]/90 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-cyan-200/90 shadow">
-            Five Mile Island
-          </span>
-        </button>
-      </aside>
-
-      {/* RIGHT SIDE RAIL — WILDWOODS Boardwalk Sign & Beach Balls + Wildwood Crest Arch */}
-      <aside
-        aria-label="Wildwood Landmark Postcards Right"
-        className="hidden min-[1380px]:flex fixed right-2.5 min-[1560px]:right-4 top-36 bottom-10 z-10 w-[112px] min-[1500px]:w-[155px] min-[1680px]:w-[215px] min-[1860px]:w-[255px] flex-col items-center justify-center gap-6 pointer-events-none select-none"
-      >
-        {/* Postcard 1: WILDWOODS Boardwalk Sign & Giant Beach Balls */}
-        <button
-          type="button"
-          onClick={() => onSelectArea?.('all')}
-          className="pointer-events-auto group w-full rotate-2 hover:rotate-0 hover:scale-[1.04] transition-all duration-300 rounded-2xl border border-rose-400/30 bg-[#08172d]/85 p-1.5 shadow-[0_12px_32px_rgba(2,12,27,0.7),0_0_20px_rgba(251,113,133,0.12)] backdrop-blur-md text-left cursor-pointer"
-          title="View All Corridor Venues"
-        >
-          <div className="relative overflow-hidden rounded-xl aspect-[16/10] bg-slate-900">
-            <img
-              src="/wildwood/wildwoods-sign-balls.jpg"
-              alt="Giant WILDWOODS Boardwalk sign and beach balls"
-              className="h-full w-full object-cover brightness-95 group-hover:brightness-105 transition duration-300"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050e1d]/75 via-transparent to-transparent" />
-          </div>
-          <div className="px-1.5 pt-1.5 pb-0.5">
-            <p className="font-doowop text-[11px] min-[1680px]:text-xs tracking-wide text-cyan-300 leading-tight truncate">
-              The Wildwoods Sign
-            </p>
-            <p className="text-[10px] text-slate-300/75 truncate hidden min-[1500px]:block">
-              Rio Grande &amp; The Boardwalk
-            </p>
-          </div>
-        </button>
-
-        {/* Postcard 2: Wildwood Crest Arch */}
-        <button
-          type="button"
-          onClick={() => onSelectArea?.('Wildwood Crest')}
-          className="pointer-events-auto group w-full -rotate-2 hover:rotate-0 hover:scale-[1.04] transition-all duration-300 rounded-2xl border border-sky-400/30 bg-[#08172d]/85 p-1.5 shadow-[0_12px_32px_rgba(2,12,27,0.7),0_0_20px_rgba(56,189,248,0.12)] backdrop-blur-md text-left cursor-pointer"
-          title="Filter to Wildwood Crest & Two Mile venues"
-        >
-          <div className="relative overflow-hidden rounded-xl aspect-[16/10] bg-slate-900">
-            <img
-              src="/wildwood/wildwood-crest-arch.jpg"
-              alt="Wildwood Crest Boardwalk Bike Path Arch"
-              className="h-full w-full object-cover brightness-95 group-hover:brightness-105 transition duration-300"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050e1d]/75 via-transparent to-transparent" />
-          </div>
-          <div className="px-1.5 pt-1.5 pb-0.5">
-            <p className="font-doowop text-[11px] min-[1680px]:text-xs tracking-wide text-sky-300 leading-tight truncate">
-              Wildwood Crest Arch
-            </p>
-            <p className="text-[10px] text-slate-300/75 truncate hidden min-[1500px]:block">
-              Bike Path &amp; Two Mile Landing
-            </p>
-          </div>
-        </button>
-
-        {/* Retro Neon Shore Stamp */}
-        <div className="w-full rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-[#081830]/90 to-[#061122]/90 px-3 py-2.5 text-center shadow-lg backdrop-blur-md">
-          <div className="font-doowop text-xs min-[1680px]:text-sm bg-gradient-to-r from-amber-300 via-rose-300 to-cyan-300 bg-clip-text text-transparent">
-            NJ SHORE NIGHTLIFE
-          </div>
-          <p className="mt-0.5 text-[10px] text-slate-400 hidden min-[1500px]:block">
-            Anglesea • Wildwood • Crest • Cape May
-          </p>
-        </div>
-      </aside>
-    </>
-  );
-}
-
-/**
- * Compact Scenic Wildwood Landmark Hero Strip (visible on mobile, tablet & desktop)
- * Dynamically showcases the matching Wildwood landmark photo as you switch corridor zones.
+ * Compact Scenic Wildwood & Cape May Landmark Hero Strip (visible on mobile, tablet & desktop)
+ * Features interactive photo filter cards for all 6 corridor zones and dynamically updates
+ * its panoramic backdrop to match the selected area.
  */
 export function WildwoodScenicBanner({
   selectedArea,
@@ -454,12 +294,86 @@ export function WildwoodScenicBanner({
           headline: 'North Wildwood & Anglesea Pubs',
           objectPos: 'object-center',
         }
+      : selectedArea === 'Cape May'
+      ? {
+          image: '/wildwood/cape-may-lighthouse.jpg',
+          eyebrow: 'Cape May Point & Harbor • NJ',
+          headline: 'Cape May & Harbor Favorites',
+          objectPos: 'object-[center_35%]',
+        }
+      : selectedArea === 'North Cape May & Off-Island'
+      ? {
+          image: '/wildwood/north-cape-may.jpg',
+          eyebrow: 'Delaware Bay & Off-Island Breweries',
+          headline: 'North Cape May & Off-Island',
+          objectPos: 'object-center',
+        }
       : {
           image: '/wildwood/wildwoods-sign-balls.jpg',
           eyebrow: 'Five Mile Island • Live Shore Guide',
           headline: 'Welcome to the Wildwoods',
           objectPos: 'object-[center_42%]',
         };
+
+  const areaCards: {
+    id: 'all' | CorridorArea;
+    label: string;
+    title: string;
+    image: string;
+    isLogo?: boolean;
+    activeRing: string;
+    labelColor: string;
+  }[] = [
+    {
+      id: 'all',
+      label: 'All Areas',
+      title: 'All Corridor Areas (Wildwood to Cape May)',
+      image: '/wildwood/doo-ww-sticker.png',
+      isLogo: true,
+      activeRing: 'border-cyan-400 ring-2 ring-cyan-400/45 scale-[1.03]',
+      labelColor: 'text-cyan-200',
+    },
+    {
+      id: 'North Wildwood',
+      label: 'North Wildwood',
+      title: 'North Wildwood & Anglesea',
+      image: '/wildwood/sightseer-tramcar.jpg',
+      activeRing: 'border-yellow-400 ring-2 ring-yellow-400/45 scale-[1.03]',
+      labelColor: 'text-yellow-200',
+    },
+    {
+      id: 'Wildwood',
+      label: 'Wildwood',
+      title: 'Wildwood — Welcome to the Wildwoods Sign',
+      image: '/wildwood/welcome-wildwoods-sign.jpg',
+      activeRing: 'border-amber-400 ring-2 ring-amber-400/45 scale-[1.03]',
+      labelColor: 'text-amber-200',
+    },
+    {
+      id: 'Wildwood Crest',
+      label: 'The Crest',
+      title: 'Wildwood Crest & Two Mile',
+      image: '/wildwood/wildwood-crest-arch.jpg',
+      activeRing: 'border-sky-400 ring-2 ring-sky-400/45 scale-[1.03]',
+      labelColor: 'text-sky-200',
+    },
+    {
+      id: 'Cape May',
+      label: 'Cape May',
+      title: 'Cape May & Harbor — Cape May Lighthouse',
+      image: '/wildwood/cape-may-lighthouse.jpg',
+      activeRing: 'border-rose-400 ring-2 ring-rose-400/45 scale-[1.03]',
+      labelColor: 'text-rose-200',
+    },
+    {
+      id: 'North Cape May & Off-Island',
+      label: 'North Cape May',
+      title: 'North Cape May & Off-Island',
+      image: '/wildwood/north-cape-may.jpg',
+      activeRing: 'border-emerald-400 ring-2 ring-emerald-400/45 scale-[1.03]',
+      labelColor: 'text-emerald-200',
+    },
+  ];
 
   return (
     <div className="relative overflow-hidden rounded-2xl border border-cyan-400/25 bg-[#07152a] shadow-[0_12px_36px_rgba(2,12,27,0.65)]">
@@ -470,93 +384,62 @@ export function WildwoodScenicBanner({
         className={`absolute inset-0 h-full w-full object-cover ${bannerConfig.objectPos} opacity-55 transition-all duration-500`}
       />
       {/* Deep Atlantic Twilight Gradient Overlay for Crisp Text Contrast */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#050e1d]/95 via-[#061429]/72 to-[#050e1d]/85" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050e1d]/85 via-transparent to-[#050e1d]/30" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#050e1d]/95 via-[#061429]/78 to-[#050e1d]/88" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#050e1d]/90 via-transparent to-[#050e1d]/30" />
 
-      <div className="relative z-10 flex items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4">
-        {/* Left: Circular DOO / WW Decal + Retro Doo-Wop Copy */}
-        <div className="flex items-center gap-3.5 min-w-0">
-          <div className="relative shrink-0 rounded-full p-0.5 bg-gradient-to-tr from-cyan-400 via-amber-400 to-rose-400 shadow-[0_0_18px_rgba(34,211,238,0.35)]">
-            <img
-              src="/wildwood/doo-ww-sticker.png"
-              alt="DOO WW Wildwood sticker"
-              className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-white object-contain"
-            />
-          </div>
-          <div className="min-w-0">
-            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-cyan-300 truncate">
-              {bannerConfig.eyebrow}
-            </p>
-            <h2 className="font-doowop wildwood-neon-title text-lg sm:text-2xl tracking-wide bg-gradient-to-r from-white via-amber-200 to-cyan-200 bg-clip-text text-transparent leading-tight truncate">
-              {bannerConfig.headline}
-            </h2>
-            <p className="text-[11px] text-slate-300/90 hidden sm:block">
-              Happy Hours, Raw Bars, Daily Specials &amp; Live Bands from Anglesea to Cape May
-            </p>
-          </div>
+      <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-3 px-4 py-3.5 sm:px-5 sm:py-4">
+        {/* Left: Retro Doo-Wop Copy */}
+        <div className="min-w-0">
+          <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-cyan-300 truncate">
+            {bannerConfig.eyebrow}
+          </p>
+          <h2 className="font-doowop wildwood-neon-title text-lg sm:text-2xl tracking-wide bg-gradient-to-r from-white via-amber-200 to-cyan-200 bg-clip-text text-transparent leading-tight truncate">
+            {bannerConfig.headline}
+          </h2>
+          <p className="text-[11px] text-slate-300/90 hidden sm:block">
+            Happy Hours, Raw Bars, Daily Specials &amp; Live Bands from Anglesea to Cape May
+          </p>
         </div>
 
-        {/* Right: Interactive Fanned Wildwood Landmark Mini-Postcards (sm+ screens) */}
-        <div className="hidden sm:flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => onSelectArea('Wildwood')}
-            className={`group relative h-14 w-22 overflow-hidden rounded-xl border transition-all duration-200 hover:scale-105 hover:-rotate-1 cursor-pointer ${
-              selectedArea === 'Wildwood'
-                ? 'border-amber-400 ring-2 ring-amber-400/40 scale-105'
-                : 'border-white/25 -rotate-2 opacity-90 hover:opacity-100'
-            }`}
-            title="Wildwood — Welcome to the Wildwoods Sign"
-          >
-            <img
-              src="/wildwood/welcome-wildwoods-sign.jpg"
-              alt="Welcome to the Wildwoods"
-              className="h-full w-full object-cover"
-            />
-            <span className="absolute inset-x-0 bottom-0 bg-[#050e1d]/80 px-1 py-0.5 text-[8px] font-bold uppercase tracking-wider text-amber-200 truncate">
-              Wildwood
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onSelectArea('North Wildwood')}
-            className={`group relative h-14 w-22 overflow-hidden rounded-xl border transition-all duration-200 hover:scale-105 hover:rotate-1 cursor-pointer ${
-              selectedArea === 'North Wildwood'
-                ? 'border-yellow-400 ring-2 ring-yellow-400/40 scale-105'
-                : 'border-white/25 rotate-2 opacity-90 hover:opacity-100'
-            }`}
-            title="North Wildwood — Sightseer Tram Car"
-          >
-            <img
-              src="/wildwood/sightseer-tramcar.jpg"
-              alt="Sightseer Tram Car"
-              className="h-full w-full object-cover"
-            />
-            <span className="absolute inset-x-0 bottom-0 bg-[#050e1d]/80 px-1 py-0.5 text-[8px] font-bold uppercase tracking-wider text-yellow-200 truncate">
-              Boardwalk
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onSelectArea('Wildwood Crest')}
-            className={`group relative h-14 w-22 overflow-hidden rounded-xl border transition-all duration-200 hover:scale-105 hover:-rotate-1 cursor-pointer ${
-              selectedArea === 'Wildwood Crest'
-                ? 'border-cyan-400 ring-2 ring-cyan-400/40 scale-105'
-                : 'border-white/25 -rotate-2 opacity-90 hover:opacity-100'
-            }`}
-            title="Wildwood Crest — Bike Path Arch"
-          >
-            <img
-              src="/wildwood/wildwood-crest-arch.jpg"
-              alt="Wildwood Crest Arch"
-              className="h-full w-full object-cover"
-            />
-            <span className="absolute inset-x-0 bottom-0 bg-[#050e1d]/80 px-1 py-0.5 text-[8px] font-bold uppercase tracking-wider text-cyan-200 truncate">
-              The Crest
-            </span>
-          </button>
+        {/* Right / Bottom Strip: All 6 Interactive Corridor Photo Filter Tiles */}
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 shrink-0">
+          {areaCards.map((card) => {
+            const active = selectedArea === card.id;
+            return (
+              <button
+                key={card.id}
+                type="button"
+                onClick={() => onSelectArea(card.id)}
+                className={`group relative h-14 w-[88px] sm:h-[60px] sm:w-[96px] shrink-0 overflow-hidden rounded-xl border transition-all duration-200 hover:scale-105 cursor-pointer ${
+                  active
+                    ? card.activeRing
+                    : 'border-white/25 opacity-90 hover:opacity-100 hover:border-white/50'
+                } ${card.isLogo ? 'bg-gradient-to-br from-[#0b1f3a] to-[#050e1d]' : 'bg-slate-900'}`}
+                title={card.title}
+              >
+                {card.isLogo ? (
+                  <div className="flex h-full w-full items-center justify-center pb-3">
+                    <img
+                      src={card.image}
+                      alt={card.label}
+                      className="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-white object-contain p-0.5 shadow-[0_0_12px_rgba(34,211,238,0.4)]"
+                    />
+                  </div>
+                ) : (
+                  <img
+                    src={card.image}
+                    alt={card.label}
+                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                )}
+                <span
+                  className={`absolute inset-x-0 bottom-0 bg-[#050e1d]/85 px-1 py-0.5 text-[9px] font-bold tracking-wide text-center truncate ${card.labelColor}`}
+                >
+                  {card.label}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>

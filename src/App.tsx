@@ -39,7 +39,6 @@ import {
   CorridorLandmarkIcon,
   WildwoodPulseLogo,
   WildwoodScenicBanner,
-  WildwoodSideGalleries,
 } from './components/WildwoodGraphics';
 import {
   ANCHOR_DATE,
@@ -910,14 +909,6 @@ export function App() {
           </div>
         </div>
       </header>
-
-      {/* Desktop Wide-Screen Side-Rail Wildwood Landmark Postcard Galleries */}
-      <WildwoodSideGalleries
-        onSelectArea={(area) => {
-          setSelectedArea(area);
-          setSelectedVenueId('all');
-        }}
-      />
 
       {/* Main Content Container */}
       <main className="relative z-20 mx-auto max-w-6xl px-3 sm:px-6 pt-4 space-y-4">
