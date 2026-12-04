@@ -402,7 +402,7 @@ export function WildwoodScenicBanner({
         </div>
 
         {/* Right / Bottom Strip: All 6 Interactive Corridor Photo Filter Tiles */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 shrink-0">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar px-2 py-1.5 -mx-2 -my-1.5 shrink-0">
           {areaCards.map((card) => {
             const active = selectedArea === card.id;
             return (

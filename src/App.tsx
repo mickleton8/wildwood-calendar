@@ -922,7 +922,7 @@ export function App() {
         />
 
         {/* Corridor Town / Area Filter Pills with Wildwood & Cape May Landmark Icons */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <div className="flex items-center gap-1.5 overflow-x-auto md:flex-wrap md:overflow-visible no-scrollbar pb-0.5">
           {CORRIDOR_AREAS.map((area) => {
             const active = selectedArea === area.id;
             const count =
@@ -936,7 +936,7 @@ export function App() {
                   setSelectedArea(area.id);
                   setSelectedVenueId('all');
                 }}
-                className={`inline-flex items-center gap-1.5 shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 shrink-0 rounded-xl px-2.5 py-1.5 text-xs font-bold transition cursor-pointer ${
                   active
                     ? 'bg-gradient-to-r from-cyan-500/20 to-sky-500/15 border border-cyan-400/70 text-cyan-100 shadow-[0_0_14px_rgba(34,211,238,0.18)]'
                     : 'bg-[#09172b]/85 border border-slate-800/90 text-slate-300/80 hover:border-cyan-500/35 hover:text-cyan-100'
