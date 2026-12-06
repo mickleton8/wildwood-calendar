@@ -514,11 +514,17 @@ export const VERIFIED_57_VENUES: Venue[] = [
     "lat": 38.9838,
     "lng": -74.813,
     "phone": "(609) 899-5010",
-    "is_year_round": false,
+    "website_url": "https://www.honkytonkww.com/events1",
+    "is_year_round": true,
     "is_active": true,
-    "seasonal_status": "closed_for_season",
-    "open_days_of_week": [],
-    "seasonal_note": "Closed for Regular Season (Private Events Only in Winter)"
+    "seasonal_status": "weekends_only",
+    "open_days_of_week": [
+      0,
+      4,
+      5,
+      6
+    ],
+    "seasonal_note": "Open Weekends & Holiday Events (Miracle at the Mall)"
   },
   {
     "id": "11111111-1111-1111-1111-111111111127",

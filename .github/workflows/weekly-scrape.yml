@@ -32,6 +32,15 @@ jobs:
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: npm run scrape:mudhen
 
+      - name: Sync Wildwood's Honky Tonk Saloon Events (Vision AI)
+        continue-on-error: true
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}
+        run: npm run scrape:honkytonk
+
       - name: Run North Wildwood Venue Scraper
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}

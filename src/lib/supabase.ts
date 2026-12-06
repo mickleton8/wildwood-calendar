@@ -55,9 +55,9 @@ export function getEasternNow(): { dateStr: string; time24: string } {
 }
 
 const STORAGE_KEYS = {
-  VENUES: 'ww_pulse_venues_v14',
-  RULES: 'ww_pulse_rules_v14',
-  OCCURRENCES: 'ww_pulse_occurrences_v14',
+  VENUES: 'ww_pulse_venues_v15',
+  RULES: 'ww_pulse_rules_v15',
+  OCCURRENCES: 'ww_pulse_occurrences_v15',
   CREW_PIN_UNLOCKED: 'ww_pulse_crew_unlocked_v1',
 };
 
