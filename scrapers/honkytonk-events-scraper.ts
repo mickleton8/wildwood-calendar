@@ -178,29 +178,37 @@ Return ONLY a valid JSON array of event objects (no markdown fences, no commenta
       apiKey
     )}`;
 
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [
-          {
-            parts: [
-              { text: prompt },
-              {
-                inlineData: {
-                  mimeType,
-                  data: imageBase64,
+    let res: Response;
+    try {
+      res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(35000),
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [
+                { text: prompt },
+                {
+                  inlineData: {
+                    mimeType,
+                    data: imageBase64,
+                  },
                 },
-              },
-            ],
+              ],
+            },
+          ],
+          generationConfig: {
+            temperature: 0.1,
+            responseMimeType: 'application/json',
           },
-        ],
-        generationConfig: {
-          temperature: 0.1,
-          responseMimeType: 'application/json',
-        },
-      }),
-    });
+        }),
+      });
+    } catch (err) {
+      lastError = `${model}: ${(err as Error).message}`;
+      console.warn(`⚠️ Gemini model ${model} timed out or errored, trying fallback...`);
+      continue;
+    }
 
     if (!res.ok) {
       lastError = `${model}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`;
