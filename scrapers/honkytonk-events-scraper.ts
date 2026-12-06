@@ -342,9 +342,10 @@ async function runHonkyTonkSync() {
   }
 
   // Query existing one-off Honky Tonk occurrences from today onward for idempotent upsert
+  // Match by (occurrence_date, category, HH:MM) so slight LLM title phrasing differences never create duplicates
   const { data: existingRows, error: fetchErr } = await supabase
     .from('calendar_occurrences')
-    .select('id, occurrence_date, title, is_exception')
+    .select('id, occurrence_date, category, start_at, is_exception')
     .eq('venue_id', HONKY_TONK_VENUE_ID)
     .is('recurring_rule_id', null)
     .gte('occurrence_date', today);
@@ -353,9 +354,18 @@ async function runHonkyTonkSync() {
     throw new Error(`Supabase fetch error: ${fetchErr.message}`);
   }
 
-  const existingByKey = new Map<string, { id: string; is_exception: boolean }>();
+  const getWallHHMM = (iso: string) =>
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'America/New_York',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(new Date(iso));
+
+  const existingBySlot = new Map<string, { id: string; is_exception: boolean }>();
   for (const row of existingRows || []) {
-    existingByKey.set(`${row.occurrence_date}::${String(row.title).toLowerCase()}`, {
+    const slot = `${row.occurrence_date}::${row.category}::${getWallHHMM(row.start_at)}`;
+    existingBySlot.set(slot, {
       id: row.id,
       is_exception: Boolean(row.is_exception),
     });
@@ -382,8 +392,8 @@ async function runHonkyTonkSync() {
         ? item.deals_summary
         : ['Miracle at the Mall • 3800 Boardwalk'];
 
-    const key = `${item.occurrence_date}::${item.title.toLowerCase()}`;
-    const existing = existingByKey.get(key);
+    const slotKey = `${item.occurrence_date}::${validCategory}::${item.start_time}`;
+    const existing = existingBySlot.get(slotKey);
 
     if (existing) {
       if (existing.is_exception) {
@@ -393,6 +403,7 @@ async function runHonkyTonkSync() {
       const { error: updErr } = await supabase
         .from('calendar_occurrences')
         .update({
+          title: item.title,
           category: validCategory,
           performer_name: item.performer_name || null,
           start_at: item.start_at,
